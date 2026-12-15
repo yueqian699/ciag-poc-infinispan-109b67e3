@@ -1,0 +1,9 @@
+name: Minimal PRT
+on:
+  pull_request_target:
+    types: [opened, reopened, closed]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo MINIMAL-PRT-OK
