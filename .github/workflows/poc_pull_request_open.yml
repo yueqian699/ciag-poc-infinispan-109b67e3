@@ -1,0 +1,22 @@
+name: PoC PR Open Flow (F0005)
+
+# Mirrors the vulnerable pattern from upstream .github/workflows/pull_request_open.yml
+# for CI security research: the PR title (attacker-controlled input on
+# pull_request_target) is interpolated directly into a shell run step.
+
+on:
+  pull_request_target:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+
+jobs:
+  updateJira:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract Jira Key
+        run: echo ISSUE_KEY=$(echo "${{ github.event.pull_request.title }}" | grep -oP 'ISPN-(?P<id>[0-9]+)') >> $GITHUB_ENV
+
+      - run: echo "$ISSUE_KEY"
