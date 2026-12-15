@@ -1,0 +1,22 @@
+name: PoC F0004 issue_comment substitute
+
+# Substitute verification for flow F0004 (upstream .github/workflows/pull_request_merged.yml,
+# trigger pull_request_target on merged PRs). Same issue_comment substitute as F0005:
+# privileged base-repository workflow consuming the attacker-controlled PR title
+# with the vulnerable shell interpolation pattern. Harmless marker payload only.
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  updateJira:
+    if: ${{ github.event.issue.pull_request != null }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract Jira Key
+        run: echo ISSUE_KEY=$(echo "${{ github.event.issue.title }}" | grep -oP 'ISPN-(?P<id>[0-9]+)') >> $GITHUB_ENV
+
+      - name: Link Pull Request
+        if: ${{ env.ISSUE_KEY != '' }}
+        run: echo "would link PR (omitted)"
